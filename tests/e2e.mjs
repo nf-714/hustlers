@@ -23,7 +23,7 @@ async function open(query = "") {
 {
   const page = await open("?speed=3");
   await page.click(".start-btn");
-  await page.click(".howto-head .chip-btn"); // skip the How to play popup
+  await page.click(".g-skip"); // skip the How to play popup
   await page.click(".roll-btn");
   await page.waitForSelector(".roll-btn.rolling");
   await page.waitForSelector(".roll-btn.rolling", { state: "detached", timeout: 10000 });
@@ -47,7 +47,7 @@ async function open(query = "") {
   const page = await open("?speed=8");
   await page.click(".seat-toggle"); // make the human a bot too
   await page.click(".start-btn");
-  await page.click(".howto-head .chip-btn"); // skip the How to play popup
+  await page.click(".g-skip"); // skip the How to play popup
   await page.waitForSelector(".final", { timeout: 180000 }).catch(() => fail("bot game never finished"));
   const title = await page.textContent(".final-title").catch(() => "");
   if (!/wins|tie/.test(title ?? "")) fail(`unexpected final title: ${title}`);
